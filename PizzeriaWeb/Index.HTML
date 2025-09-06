@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzería El Volcán de Sabor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Pizzería El Volcán de Sabor</h1>
+        <p>Las mejores pizzas con sabor único y delicioso</p>
+    </header>
+
+    <main>
+        <nav class="menu-principal">
+            <button onclick="mostrarSeccion('inicio')">Inicio</button>
+            <button onclick="mostrarSeccion('menu')">Menú</button>
+            <button onclick="mostrarSeccion('pedidos')">Hacer Pedido</button>
+            <button onclick="mostrarSeccion('ver-pedidos')">Ver Pedidos</button>
+            <button onclick="mostrarSeccion('agregar-pizza')">Agregar Pizza</button>
+            <button onclick="mostrarSeccion('contacto')">Contacto</button>
+        </nav>
+
+        <!-- Sección Inicio -->
+        <div id="inicio" class="seccion activa">
+            <h2>¡Bienvenidos!</h2>
+            <p>En El Volcán de Sabor preparamos las pizzas más deliciosas de todo el departamento nororiental.</p>
+            <p>Ingredientes frescos y masa artesanal todos los días.</p>
+            <p>Pizzeria que tiene una buena calidad y a un precio accesible</p>
+        </div>
+
+        <!-- Sección Menú -->
+        <div id="menu" class="seccion">
+            <h2>Nuestro Menú</h2>
+            <div id="lista-menu">
+                <div class="pizza-item">
+                    <h3>Pizza Margherita</h3>
+                    <p>Tomate, mozzarella, albahaca - Q.20.00</p>
+                </div>
+                <div class="pizza-item">
+                    <h3>Pizza Volcánica</h3>
+                    <p>Pepperoni, jalapeños, salsa picante - Q.25.00</p>
+                </div>
+                <div class="pizza-item">
+                    <h3>Pizza Hawaiana</h3>
+                    <p>Jamón, piña, mozzarella - Q.30.00</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Pedidos -->
+        <div id="pedidos" class="seccion">
+            <h2>Hacer Pedido</h2>
+            <form>
+                <input type="text" id="nombre-cliente" placeholder="Tu nombre" required>
+                <input type="tel" id="telefono-cliente" placeholder="Teléfono" required>
+                <select id="select-pizza">
+                    <option value="">Selecciona tu pizza</option>
+                    <option value="Pizza Margherita">Pizza Margherita - Q.20.00</option>
+                    <option value="Pizza Volcánica">Pizza Volcánica - Q.25.00</option>
+                    <option value="Pizza Hawaiana">Pizza Hawaiana - Q.30.00</option>
+                </select>
+                <button type="button" onclick="enviarPedido()">Enviar Pedido</button>
+            </form>
+        </div>
+
+        <!-- Sección Ver Pedidos -->
+        <div id="ver-pedidos" class="seccion">
+            <h2>Pedidos Realizados</h2>
+            <div id="lista-pedidos">
+                <p>No hay pedidos registrados aún.</p>
+            </div>
+            <button type="button" onclick="limpiarPedidos()" class="btn-limpiar">Limpiar Lista</button>
+        </div>
+
+        <!-- Sección Agregar Pizza -->
+        <div id="agregar-pizza" class="seccion">
+            <h2>Agregar Nueva Pizza</h2>
+            <form>
+                <input type="text" id="nombre-pizza" placeholder="Nombre de la pizza" required>
+                <textarea id="ingredientes-pizza" placeholder="Ingredientes (separados por comas)" required></textarea>
+                <input type="number" id="precio-pizza" placeholder="Precio (Q.)" step="0.01" min="0" required>
+                <button type="button" onclick="agregarPizza()">Agregar Pizza al Menú</button>
+            </form>
+        </div>
+
+        <!-- Sección Contacto -->
+        <div id="contacto" class="seccion">
+            <h2>Contacto</h2>
+            <p> Dirección: Calle Principal #123, Guatemala</p>
+            <p> Teléfono: (502) 1234-5678</p>
+            <p> Horario: Lunes a Domingo 11:00 AM - 10:00 PM</p>
+            <p> Email: pedidos@volcandesabor.com</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
